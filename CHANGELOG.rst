@@ -24,6 +24,9 @@ Changed
 - :meth:`~tmlt.analytics.QueryBuilder.sum` on an integer column with clamping bounds larger than ``2**23`` in absolute value is now computed on floating-point values, and returns a floating-point column, to avoid integer overflows.
 - Error messages for missing columns, columns that cannot be aggregated, join columns that are not in both tables, a missing group-by on a grouping :meth:`~tmlt.analytics.QueryBuilder.flat_map`, and :meth:`~tmlt.analytics.QueryBuilder.map` and :meth:`~tmlt.analytics.QueryBuilder.flat_map` without ``augment=True``, are now clearer.
 - In a Session with an :class:`~tmlt.analytics.ApproxDPBudget`, queries that don't use delta (like a count with Laplace noise or a quantile) now only spend epsilon from the Session's budget, and warn if they were given a non-zero delta.
+- :meth:`~tmlt.analytics.QueryBuilder.groupby` now accepts a list of column names (or a single column name) without enabling a feature flag.
+  The group-by keys are then selected from the private data using differentially private partition selection, which requires an :class:`~tmlt.analytics.ApproxDPBudget`.
+  The ``auto_partition_selection`` feature flag has been removed.
 
 Deprecated
 ~~~~~~~~~~
